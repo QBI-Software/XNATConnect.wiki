@@ -70,6 +70,43 @@ The OPEX project (Bartlett group) contains a number of specific data modules whi
 
 ### OPEX Uploader GUI
 
-A user friendly application has been provided to run the OPEX Uploader scripts.  Please see [setup](setup) for installation and setup instructions.
+A simple user friendly application has been provided to run the OPEX Uploader scripts.  Please see [setup](setup) for installation and setup instructions.
 
-### User Guide
+#### User Guide
+
+[!screenshot]
+
+1. Enter the database configuration (as per .xnat.cfg in your local home directory) (eg opex)
+1. Enter the project code (eg P1)
+1. Select the **input directory** from the file browser button (eg DATA ENTRY/XnatUploaded/sampledata/cantab)
+1. Select the type of data to be uploaded from the **Data Type** dropdown list
+1. Select any of the options
+  1. TEST RUN ONLY - this will check the data is readable and as expected by the script without uploading to XNAT
+  1. Create Subjects - this will generate a new subject if it is not found in XNAT. Use this with caution, as errors in participant IDs in the data files, will then generated incorrect subjects.
+  1. Skip ABORTED (Cantab) - CANTAB data still records results even if the test was aborted so these values can be skipped (Recommended)
+  1. Update existing data - this will force existing data to be overwritten in XNAT otherwise it is just skipped.  Use with caution, as any manually corrected data in XNAT will get overwritten.
+
+#### Export CSVs
+
+Once data upload is complete, exported CSVs can be generated for use with the Stats app.  
+1. Select the output directory (same Input/Output directory field as above)
+1. Click on 'Download CSVs'
+
+#### MRI scans
+
+The scripts described above for organizing and uploading MRI scans are also incorporated here.
+
+[!scansorganizer]
+1. **Scans Organizer** (popup) -> Select **Launch**
+1. Check **OPEX IDs** - this removes any extra information from the ID such as 1001AA06 indicating 6mth for 1001AA
+1. **Input (IMA)** - this is the directory containing original DICOM or IMA files (these will not be touched, they will be copied into the new directory structure).  
+1. Scans to - This folder will contain the copied files in the new structure. Note: For repeat scans of participants, the directory name can be used to indicate baseline or 6 mth interval (eg, sorted_0m and sorted_6m)
+1. Ignore (optional) - Ignore already processed (eg in the 'done' output directory created by the upload script) - allows for repeated parsing over the same input directory
+1. Click 'OK'
+
+Once finished (and each image series typically takes 20-30 mins), back in the main window, 
+1. Database configuration (eg opex)
+1. Project code (eg P1)
+1. select '**MRIscans**' from the dropdown list 
+1. the **input** directory specified in 'scans to' 
+1. click '**RUN**' to commence uploading to XNAT.
