@@ -79,12 +79,13 @@ The scripts for the OPEX uploader can also be run from the command line and the 
 
 ## OPEX Report App
 
-This is a mini-dashboard app, run on Dash (a new Python appserver).  You can run it locally with information pulled from XNAT but it is also available on the opex server.  It requires it's own configuration file in the user's home directory by default (.opex.cfg), but with the following information:
-DATABASE=
-PROJECT=
-CACHEDIR=
-RESOURCES=
-DBCONFIG=
-LOGS=
+This is a mini-dashboard app, run on Dash (a Python appserver).  You can run it locally with information pulled from XNAT but it is also installed on the opex server and updated via git.  It requires it's own configuration file in the user's home directory by default (.opex.cfg), but with the following information:
+
+* DATABASE=
+* PROJECT=
+* CACHEDIR=
+* RESOURCES=
+* DBCONFIG=
+* LOGS=
 
 where the DBCONFIG refers to the XNAT connection file above - see the defaults in the code for more guidance.  _This file should NOT be added to github._
