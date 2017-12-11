@@ -9,12 +9,11 @@ This collection of scripts were designed for automating and simplifying data upl
    2. Batch upload via the XnatUploadScans script OR
    3. Single subject upload via the XNAT Assistant (downloaded from the XNAT site)
 
-1. OPEX project specific (Bartlett group) - a number of specific data modules have been incorporated into a custom version of XNAT
+1. OPEX project specific (Bartlett group) 
    1. OPEXUploader: Run via the commandline with various options (--help for usage)
    1. OPEXUploaderGUI: A user-friendly interface for running the OPEXUploader script (see releases)
    1. OPEXReportApp: A dashboard style report for displaying data from OPEX project
 
-The OPEX project (Bartlett group) contains a number of specific data modules which have been incorporated into a custom version of XNAT (see QBI-Software XNAT Modules -> opex-plugins)
 
 ## General MRI scans
 
@@ -64,3 +63,13 @@ Login to XNAT and you should see the scans listed on the project page.
 1. check the input directory structure as above
 2. check that all the files are MR scans (DICOM or Siemens IMA)
 3. check permissions for everything! 
+
+## OPEX Data upload
+
+The OPEX project (Bartlett group) contains a number of specific data modules which have been incorporated into a custom version of XNAT (these are in [QBI-Software XNAT Modules -> opex-plugins](https://github.com/QBI-Software/XNAT_modules/opex-plugins).
+
+### OPEX Uploader GUI
+
+A user friendly application has been provided to run the OPEX Uploader scripts.  Please see [setup](setup) for installation and setup instructions.
+
+### User Guide
