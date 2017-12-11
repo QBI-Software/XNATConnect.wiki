@@ -20,12 +20,13 @@ virtualenv --python=/usr/bin/python2 py2venv
 
 `source py2venv/bin/activate`
 
-2. Download the scripts - these are under version control on Github (git must be installed)
+2. Download the scripts - these are under version control on Github (git must be installed) and install required libraries (requirements.txt)
 
 ```
 cd ~/dev
 git clone https://github.com/QBI-Software/XNATConnect.git
 cd XNATConnect
+pip install requirements.txt
 ```
 
 3. Set up your connection to the XNAT server (you must have an XNAT user login already)
@@ -47,9 +48,11 @@ gives
 
 ` -rw------- .xnat.cfg`
  
-## Test everything is working
+## Test
 
-`python XnatUploadScripts.py --help`
+To check that everything is working, type
+
+`python XnatUploadScans.py --help`
 
 ## Errors
 
